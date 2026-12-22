@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#173d35" />
+  <meta name="description" content="Lịch hẹn Đà Lạt Noel 2026, 23–27/12." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Đà Lạt, mình đi thôi</title>
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <button class="brand" id="secretEdit" aria-label="Mở thiết lập">DL<span>26</span></button>
+      <div class="nav-actions"><button id="editButton" class="ghost">Chỉnh lịch</button><button id="installButton" class="ghost" hidden>Cài như app</button></div>
+    </nav>
+    <div id="top" class="hero-copy">
+      <p class="eyebrow">23—27.12.2026 · ĐÀ LẠT</p>
+      <h1 aria-label="Đà Lạt 23 đến 27 tháng 12">
+        <span class="title-mask"><span class="title-line">Đà Lạt</span></span>
+        <span class="title-mask"><em class="title-line title-line-delay">23—27.12</em></span>
+      </h1>
+      <p class="intro">Lịch trình, thời gian, địa chỉ và lựa chọn ngẫu nhiên.</p>
+      <div class="countdown" aria-label="Đếm ngược tới chuyến đi">
+        <div><strong id="days">—</strong><span>ngày</span></div>
+        <div><strong id="hours">—</strong><span>giờ</span></div>
+        <div><strong id="minutes">—</strong><span>phút</span></div>
+        <div><strong id="seconds">—</strong><span>giây</span></div>
+      </div>
+      <div id="tripStatus" class="trip-status">Đang tính thời gian.</div>
+    </div>
+    <div class="hero-photo" aria-hidden="true"></div><div class="fog fog-one" aria-hidden="true"></div><div class="fog fog-two" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="photo-strip reveal" aria-label="Ảnh chuyến đi">
+      <figure class="photo photo-a"><img src="assets/portrait-us.png" alt="Ảnh hai người" /></figure>
+      <div class="photo-copy"><span>02 người</span><span>05 ngày</span><span>01 lịch chung</span></div>
+      <figure class="photo photo-b"><img src="assets/portrait-him.png" alt="Ảnh chân dung" /></figure>
+      <figure class="photo photo-c"><img src="assets/portrait-her.png" alt="Ảnh chân dung" /></figure>
+    </section>
+
+    <section class="memory-reel reveal" aria-label="Dải ảnh">
+      <div class="reel-track">
+        <figure><img src="assets/memory-hike.png" alt="Hai người trên núi" /><figcaption>outdoor</figcaption></figure>
+        <figure><img src="assets/mood-red-illustration.png" alt="Minh họa chân dung tông đỏ" /><figcaption>mood</figcaption></figure>
+        <figure><img src="assets/memory-mirror.png" alt="Ảnh chụp qua gương" /><figcaption>film</figcaption></figure>
+        <figure><img src="assets/mood-smoking-portrait.png" alt="Chân dung nghệ thuật" /><figcaption>archive</figcaption></figure>
+        <figure><img src="assets/dalat-mist-forest.jpg" alt="Rừng thông Đà Lạt trong sương" /><figcaption>mist</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="now-card" id="nowCard">
+      <div>
+        <p class="eyebrow">TIẾP THEO</p>
+        <h2 id="nowTitle">Đang tải lịch…</h2>
+        <p id="nowMeta"></p>
+      </div>
+      <a id="nowMap" class="map-button" href="#timeline">Xem lịch</a>
+    </section>
+
+    <section class="controls" aria-label="Lọc lịch trình">
+      <div>
+        <p class="eyebrow">LỊCH TRÌNH</p>
+        <h2>23—27 tháng 12</h2>
+      </div>
+      <div id="dayTabs" class="day-tabs"></div>
+    </section>
+
+    <section id="timeline" class="timeline" aria-live="polite"></section>
+
+    <section class="decision-lab reveal" id="decide">
+      <div class="decision-head"><div><p class="eyebrow">CHỌN NHANH</p><h2>Ăn gì / đi đâu?</h2></div><p>Danh sách có thể sửa trong phần Chỉnh lịch.</p></div>
+      <div class="decision-grid">
+        <article class="wheel-card">
+          <div class="wheel-wrap"><div id="wheel" class="wheel"><span id="wheelLabel">Bấm quay</span></div><div class="wheel-pointer"></div></div>
+          <div><h3>Vòng quay</h3><p id="wheelResult">Chọn ngẫu nhiên một địa điểm.</p><button id="spinButton" class="solid">Quay</button></div>
+        </article>
+        <article class="swipe-card-wrap">
+          <div id="swipeDeck" class="swipe-deck"></div>
+          <div class="swipe-actions"><button id="passButton" aria-label="Bỏ qua">←</button><button id="likeButton" aria-label="Chọn">Chọn</button></div>
+          <p id="matchText">Quẹt trái để bỏ qua, quẹt phải để chọn.</p>
+        </article>
+        <article class="random-card">
+          <p class="eyebrow">NGẪU NHIÊN</p><h3 id="randomTitle">Địa điểm gần đây</h3><p id="randomMeta">Lọc một lựa chọn phù hợp thời điểm hiện tại.</p>
+          <div class="random-actions"><button id="nearbyButton" class="solid">Mở địa điểm</button><button id="tiktokButton" class="outline">Tìm trên TikTok</button></div>
+          <p id="tiktokQuery" class="query-preview"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mood-board">
+      <div class="mood-title">
+        <p class="eyebrow">THÔNG TIN</p>
+        <h2>Ưu tiên chuyến đi</h2>
+      </div>
+      <div class="mood-grid">
+        <article><span>01</span><h3>Ăn uống</h3><p>Bánh căn, xíu mại, lẩu bò, nướng và món nóng.</p></article>
+        <article><span>02</span><h3>Cà phê</h3><p>Quán có view, đủ yên để ngồi nói chuyện.</p></article>
+        <article><span>03</span><h3>Chụp hình</h3><p>Ưu tiên sáng sớm và 30–45 phút trước hoàng hôn.</p></article>
+        <article><span>04</span><h3>Buổi tối</h3><p>Đi bộ, acoustic, ăn khuya hoặc mua bia về khách sạn.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>Đà Lạt · 23—27.12.2026</p><a href="#top">Lên đầu trang ↑</a></footer>
+  <dialog id="editDialog">
+    <form method="dialog" class="edit-shell">
+      <header><div><p class="eyebrow">THIẾT LẬP</p><h2>Chỉnh dữ liệu</h2></div><button value="cancel" class="close-button">×</button></header>
+      <label>Danh sách lựa chọn <span>Mỗi dòng một địa điểm</span><textarea id="placeEditor" rows="9"></textarea></label>
+      <label>Ghi chú chung<textarea id="noteEditor" rows="3" placeholder="Thông tin cần nhớ"></textarea></label>
+      <div class="edit-actions"><button type="button" id="resetData" class="outline">Khôi phục</button><button type="button" id="saveData" class="solid">Lưu trên máy</button></div>
+      <p class="storage-note">Dữ liệu chỉnh sửa được lưu trong trình duyệt này.</p>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
