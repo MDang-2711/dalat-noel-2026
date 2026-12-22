@@ -106,6 +106,13 @@
   </main>
 
   <footer><p>Đà Lạt · 23—27.12.2026</p><a href="#top">Lên đầu trang ↑</a></footer>
+  <aside class="music-player" id="musicPlayer" aria-label="Trình phát nhạc">
+    <div class="music-disc" aria-hidden="true"><span></span></div>
+    <div class="music-info"><small>NHẠC NỀN</small><strong>YouTube</strong><span id="musicStatus">Chưa phát</span></div>
+    <button id="musicToggle" class="music-toggle" aria-label="Phát nhạc" aria-pressed="false"><span class="play-icon">▶</span><span class="pause-icon">Ⅱ</span></button>
+    <button id="musicClose" class="music-close" aria-label="Thu nhỏ trình phát">×</button>
+    <div id="youtubePlayer" aria-hidden="true"></div>
+  </aside>
   <dialog id="editDialog">
     <form method="dialog" class="edit-shell">
       <header><div><p class="eyebrow">THIẾT LẬP</p><h2>Chỉnh dữ liệu</h2></div><button value="cancel" class="close-button">×</button></header>
@@ -116,5 +123,6 @@
     </form>
   </dialog>
   <script src="app.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>

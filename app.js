@@ -121,3 +121,9 @@ document.querySelector('#tiktokButton').addEventListener('click',()=>{const q=ti
 
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('visible',e.isIntersecting)),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 window.addEventListener('scroll',()=>{const p=Math.min(window.scrollY/700,1);document.querySelector('.hero-copy').style.transform=`translateY(${p*42}px)`;document.querySelector('.hero-copy').style.opacity=String(1-p*.55)},{passive:true});
+
+let ytPlayer,ytReady=false,musicPlaying=false;
+window.onYouTubeIframeAPIReady=()=>{ytPlayer=new YT.Player('youtubePlayer',{height:'1',width:'1',videoId:'AlGP23srwmY',playerVars:{playsinline:1,loop:1,playlist:'AlGP23srwmY',controls:0,rel:0},events:{onReady:()=>{ytReady=true},onStateChange:e=>{musicPlaying=e.data===YT.PlayerState.PLAYING;syncMusicUI()}}})};
+function syncMusicUI(){const panel=document.querySelector('#musicPlayer'),toggle=document.querySelector('#musicToggle'),status=document.querySelector('#musicStatus');panel.classList.toggle('playing',musicPlaying);toggle.setAttribute('aria-pressed',String(musicPlaying));toggle.setAttribute('aria-label',musicPlaying?'Tạm dừng nhạc':'Phát nhạc');status.textContent=musicPlaying?'Đang phát':'Đã dừng'}
+document.querySelector('#musicToggle').addEventListener('click',()=>{if(!ytReady)return;musicPlaying?ytPlayer.pauseVideo():ytPlayer.playVideo()});
+document.querySelector('#musicClose').addEventListener('click',()=>document.querySelector('#musicPlayer').classList.toggle('compact'));
